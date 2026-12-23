@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>SOWEARS Catalog</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--ink:#1C2230;--mut:#6B7280;--line:#E6E8EC;--acc:#F26B21;--soft:#FEEFE5;--teal:#0F4C5C;--good:#16A34A;--bad:#DC2626;--amb:#C58A06;--vio:#7C3AED}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1317;--card:#171C22;--ink:#ECEFF4;--mut:#9AA4B2;--line:#272E37;--acc:#FF7A32;--soft:#2B1C12;--teal:#5FB7CB;--good:#34D074;--bad:#F26B6B;--amb:#F5B83D;--vio:#A78BFA}}
+:root[data-theme="dark"]{--bg:#0F1317;--card:#171C22;--ink:#ECEFF4;--mut:#9AA4B2;--line:#272E37;--acc:#FF7A32;--soft:#2B1C12;--teal:#5FB7CB;--good:#34D074;--bad:#F26B6B;--amb:#F5B83D;--vio:#A78BFA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) 14px 10px}
+.row1{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.brand b{display:block;font-size:15px}.brand small{display:block;color:var(--mut);font-size:11.5px}
+#asof{font-size:11.5px;color:var(--mut);text-align:right;line-height:1.3}
+.bar{display:flex;gap:8px;margin-top:10px}
+.sb{position:relative;flex:1}
+#q{width:100%;padding:12px 38px 12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:600}
+#q:focus{outline:none;border-color:var(--acc)}
+#clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);font-size:18px;padding:6px 9px;cursor:pointer;display:none}
+.cam{flex:none;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;padding:0 14px;min-height:46px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cam span{font-size:13px}
+@media(max-width:520px){.cam span{display:none}.cam{padding:0 16px;font-size:20px}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;margin-top:2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip small{opacity:.75;font-weight:600;margin-left:3px}
+.sel{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sel select{flex:1;min-width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}
+main{padding:12px 12px 40px;max-width:1500px;margin:auto}
+#stat{color:var(--mut);font-size:12.5px;margin:0 2px 10px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1200px){#grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.pc{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;width:100%}
+.pc:hover{border-color:var(--acc)}
+.im{position:relative;aspect-ratio:3/4;background:linear-gradient(135deg,var(--soft),var(--bg));display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:30px;overflow:hidden}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd{position:absolute;left:6px;top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.tg{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;background:var(--teal)}
+.tg.new{background:var(--acc)}.tg.old{background:#6B7280}.tg.no{background:var(--bad)}.tg.ok{background:var(--good)}.tg.st{background:var(--vio)}
+.sc{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.in{padding:9px 10px 11px}.in b{display:block;font-size:13.5px;line-height:1.25;max-height:2.5em;overflow:hidden}
+.pr{display:block;margin-top:4px;font-weight:800;color:var(--ink)}.pr s{color:var(--mut);font-weight:600;font-size:12px;margin-left:4px}
+.mt{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+#more{display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 22px;font-weight:700;cursor:pointer}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}@media(min-width:620px){.rg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.card h3{margin:0 0 8px;font-size:15px}
+.note{color:var(--mut);font-size:13px}
+.btn{border:0;border-radius:9px;background:var(--acc);color:#fff;font-weight:800;padding:10px 14px;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.fld{display:block;margin:8px 0 2px;color:var(--mut);font-size:12.5px}
+.inp{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.msg{margin:8px 0 0;font-size:13px;color:var(--mut)}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+footer{max-width:1500px;margin:0 auto;padding:0 12px 40px;color:var(--mut);font-size:12px}
+footer a,.lnk{color:var(--acc);cursor:pointer;font-weight:700;text-decoration:none}
+/* modal */
+.mod{position:fixed;inset:0;z-index:60;background:rgba(10,14,20,.55);display:none;align-items:flex-end;justify-content:center}
+.mod.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:800px){.mod{align-items:center}.sheet{border-radius:18px;max-height:90vh}}
+.sh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sh b{font-size:16px;padding-right:10px}.x{border:0;background:var(--card);border:1px solid var(--line);border-radius:99px;width:34px;height:34px;font-size:16px;cursor:pointer;flex:none}
+.sb2{padding:14px}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:14px}
+@media(max-width:480px){.hero{grid-template-columns:110px 1fr}}
+.hero .im{border-radius:12px;aspect-ratio:3/4}
+.thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+.thumbs img{width:48px;height:62px;object-fit:cover;border-radius:6px;border:2px solid transparent;cursor:pointer;flex:none}.thumbs img.on{border-color:var(--acc)}
+.kv{color:var(--mut);font-size:13px;margin:2px 0}.kv b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-weight:700;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+tr.hl td{background:var(--soft)}
+.bc{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;cursor:pointer}
+.num{text-align:right}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800;color:#fff}
+.pill.g{background:var(--good)}.pill.a{background:var(--amb)}.pill.r{background:var(--bad)}.pill.n{background:#6B7280}
+.wrap{overflow-x:auto}
+video{width:100%;max-height:300px;border-radius:12px;background:#000;display:none;object-fit:cover}video.on{display:block}
+.pv{max-width:100%;max-height:200px;border-radius:12px;display:block;margin:8px auto}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1C2230;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:90;display:none}
+/*LOGOCSS*/
+.top .lg{height:34px}
+</style></head><body>
+<header class="top">
+ <div class="row1"><div class="brand"><span class="lgw"><i class="lg lg-l"></i><i class="lg lg-d"></i></span><div><b>Catalog</b><small>Whole Sowears network</small></div></div><div id="asof"></div></div>
+ <div class="bar"><div class="sb"><input id="q" type="search" placeholder="Search name, design no, colour, size or barcode" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clr" aria-label="Clear">✕</button></div><button class="cam" id="cam" aria-label="Find by photo">📷<span>Find by photo</span></button></div>
+ <div class="chips" id="chips"></div>
+ <div class="sel"><select id="fcat"><option value="">All categories</option></select><select id="fsort"><option value="new">Newest first</option><option value="az">Name A to Z</option><option value="plo">Price low to high</option><option value="phi">Price high to low</option></select><select id="fstore" title="Store stock to show"></select></div>
+</header>
+<main><div id="stat"></div><div id="grid"></div><button id="more" style="display:none">Show more</button></main>
+<footer><div id="foot"></div><div style="margin-top:10px"><span class="lnk" id="mgrlink">Manager tools</span></div><div id="mgr"></div></footer>
+<div class="mod" id="mod"><div class="sheet"><div class="sh"><b id="mt">Item</b><button class="x" id="mx" aria-label="Close">✕</button></div><div class="sb2" id="mb"></div></div></div>
+<div id="toast"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(+n||0).toLocaleString('en-US');
+const nbc=x=>String(x==null?'':x).trim().replace(/^['"`]+|['"`]+$/g,'').replace(/\s+/g,'').replace(/\.0+$/,'').toUpperCase();
+const lkn=x=>{x=nbc(x);return /^\d+$/.test(x)?x.replace(/^0+(?=\d)/,''):x};
+const nrm=s=>String(s||'').toLowerCase().replace(/\bv\d\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const SZO=['XXS','XS','S','M','L','XL','XXL','3XL','4XL'];
+const szK=s=>{s=String(s||'').toUpperCase();const i=SZO.indexOf(s);return i>=0?i:(/^\d+$/.test(s)?20+Number(s)/1000:60)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2200)};
+const img=(u,w)=>u?u+(u.indexOf('?')>=0?'&':'?')+'width='+w:'';
+const GHK='sw_f10_gh',LSTORE='sw_cat_store';
+let RES=[],CAT=null,BCM=null,STORES=[{name:'F-10',file:'stock.json'}],STK=null,ITEMS=[],BYBC=new Map(),LIST=[],SHOW=48,Q='',FILT='all',FCAT='',FSORT='new',FOCUS='',META={};
+async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+const dec=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Int8Array(u.buffer)};
+
+/* ---------------- data ---------------- */
+async function loadAll(){
+ const [c,b,s]=await Promise.allSettled([getJSON('catalog.json'),getJSON('barcodes.json'),getJSON('stores.json')]);
+ CAT=c.status==='fulfilled'?c.value:null;BCM=b.status==='fulfilled'?b.value:null;
+ if(s.status==='fulfilled'&&s.value&&Array.isArray(s.value.stores)&&s.value.stores.length)STORES=s.value.stores;
+ if(CAT&&CAT.items)CAT.items.forEach(it=>{it.E=(it.e||[]).filter(x=>x).map(dec).filter(a=>a.length===(CAT.emb&&CAT.emb.dim||512))});
+ const sel=localStorage.getItem(LSTORE);if(!STORES.some(x=>x.name===sel)){localStorage.setItem(LSTORE,STORES[0].name)}
+ await loadStock();
+}
+async function loadStock(){
+ const nm=localStorage.getItem(LSTORE)||STORES[0].name,st=STORES.find(x=>x.name===nm)||STORES[0];
+ try{STK=await getJSON(st.file||'stock.json');STK._store=st.name}catch(e){STK=null}
+}
+function merge(){
+ const rows=new Map();
+ const put=(a,isStock)=>{const k=lkn(a[0]);if(!k)return;let o=rows.get(k);if(!o){o={k,bc:String(a[0]),des:'',nm:'',col:'',sz:'',cat:'',dep:'',pr:0,bal:null,hold:0};rows.set(k,o)}
+  if(a[1])o.des=String(a[1]);if(a[2])o.nm=String(a[2]);if(a[3])o.col=String(a[3]);if(a[4])o.sz=String(a[4]);if(a[5])o.cat=String(a[5]);if(a[6])o.dep=String(a[6]);
+  if(isStock){o.bal=+a[7]||0;o.hold=+a[8]||0;if(+a[9])o.pr=+a[9]}else if(+a[7])o.pr=+a[7]};
+ ((BCM&&BCM.rows)||[]).forEach(a=>put(a,false));((STK&&STK.rows)||[]).forEach(a=>put(a,true));
+ const stockOn=!!(STK&&STK.rows&&STK.rows.length);
+ if(stockOn)rows.forEach(o=>{if(o.bal==null)o.bal=0});
+ const G=new Map();rows.forEach(r=>{const k=nrm(r.nm)||(r.des?'d'+nrm(r.des):'b'+r.k);let g=G.get(k);if(!g){g={key:k,rows:[]};G.set(k,g)}g.rows.push(r)});
+ const bg=new Map();G.forEach(g=>g.rows.forEach(r=>bg.set(r.k,g)));
+ const items=[],used=new Set(),now=Date.now();
+ ((CAT&&CAT.items)||[]).forEach(p=>{
+  let g=null;for(const v of (p.v||[])){const s=lkn(v[1]||'');if(s&&bg.has(s)&&!used.has(bg.get(s).key)){g=bg.get(s);break}}
+  if(!g){const c=G.get(nrm(p.t));if(c&&!used.has(c.key))g=c}
+  if(g)used.add(g.key);
+  items.push(mk(p,g,now))});
+ G.forEach(g=>{if(!used.has(g.key))items.push(mk(null,g,now))});
+ ITEMS=items;BYBC=new Map();items.forEach(it=>it.rows.forEach(r=>BYBC.set(r.k,it)));
+ META={stockOn,rows:rows.size,web:((CAT&&CAT.items)||[]).length};
+}
+function mk(p,g,now){
+ const rows=g?g.rows.slice():[];rows.sort((a,b)=>szK(a.sz)-szK(b.sz)||String(a.col).localeCompare(String(b.col)));
+ const title=(p&&p.t)||(rows[0]&&(rows[0].nm||rows[0].des))||'Item';
+ const web=p||null,sizes=new Set(rows.map(r=>String(r.sz).toUpperCase()));
+ const onl=new Map();(p&&p.v||[]).forEach(v=>onl.set(String(v[0]).toUpperCase(),v[3]?1:0));
+ const lines=rows.map(r=>({sz:r.sz,bc:r.bc,k:r.k,col:r.col,bal:r.bal,hold:r.hold,on:onl.has(String(r.sz).toUpperCase())?onl.get(String(r.sz).toUpperCase()):null}));
+ (p&&p.v||[]).forEach(v=>{const lab=String(v[0])==='Default Title'?'One size':String(v[0]),s=lab.toUpperCase();if(!lines.some(l=>String(l.sz).toUpperCase()===s||(rows.length&&lines.length===1&&s==='ONE SIZE')))lines.push({sz:lab,bc:'',k:'',col:'',bal:null,hold:0,on:v[3]?1:0})});
+ lines.sort((a,b)=>szK(a.sz)-szK(b.sz));
+ const des=[...new Set(rows.map(r=>r.des).filter(Boolean))],cols=[...new Set(rows.map(r=>r.col).filter(Boolean))],cat=(p&&p.pt)||(rows.find(r=>r.cat)||{}).cat||'';
+ const prs=rows.map(r=>r.pr).filter(Boolean),price=p&&p.p?p.p:(prs.length?Math.max(...prs):0);
+ const known=rows.some(r=>r.bal!=null),bal=known?rows.reduce((a,r)=>a+(r.bal||0),0):null;
+ const webAvail=p?(p.v||[]).some(v=>v[3]):null;
+ const it={title,web,rows,lines,des,cols,cat,price,sale:p&&p.cp>p.p?p.cp:0,imgs:(p&&p.i)||[],E:(p&&p.E)||[],bal,known,webAvail,
+  isNew:!!(p&&!p.g&&p.c&&now-p.c<60*864e5),old:!!(p&&p.g),storeOnly:!p,webOnly:!!p&&!rows.length,created:(p&&p.c)||0,handle:p&&p.h||''};
+ it.hay=(title+' '+des.join(' ')+' '+cols.join(' ')+' '+cat+' '+it.handle+' '+rows.map(r=>r.bc+' '+r.sz).join(' ')).toLowerCase();
+ it.words=new Set(it.hay.split(/[^a-z0-9]+/).filter(Boolean));
+ return it}
+
+/* ---------------- list ---------------- */
+function matches(it,t){return t.every(x=>x.length<=2?it.words.has(x):it.hay.includes(x))}
+function filterList(){
+ let L=ITEMS;FOCUS='';const q=Q.trim();
+ if(q){const k=lkn(q);if(/^[0-9A-Za-z-]{5,}$/.test(q)&&BYBC.has(k)){L=[BYBC.get(k)];FOCUS=k}else{const t=q.toLowerCase().split(/\s+/);L=L.filter(it=>matches(it,t))}}
+ const F={all:()=>true,new:it=>it.isNew,instock:it=>it.bal>0,soldout:it=>it.known&&it.bal===0,web:it=>!!it.web&&!it.old,store:it=>it.storeOnly,old:it=>it.old||it.storeOnly};
+ const cnt={};Object.keys(F).forEach(k=>cnt[k]=L.filter(F[k]).length);
+ L=L.filter(F[FILT]||F.all);if(FCAT)L=L.filter(it=>it.cat===FCAT);
+ const S={new:(a,b)=>(b.created-a.created)||a.title.localeCompare(b.title),az:(a,b)=>a.title.localeCompare(b.title),plo:(a,b)=>(a.price||1e9)-(b.price||1e9),phi:(a,b)=>b.price-a.price};
+ L=L.slice().sort(S[FSORT]||S.new);return {L,cnt}}
+const CHIPS=[['all','All'],['new','New'],['instock','In stock'],['soldout','Sold out'],['web','On website'],['store','Store only'],['old','Old / not on website']];
+function paint(){
+ const r=filterList();LIST=r.L;
+ $('#chips').innerHTML=CHIPS.map(c=>`<button class="chip ${FILT===c[0]?'on':''}" data-f="${c[0]}">${c[1]}<small>${f0(r.cnt[c[0]])}</small></button>`).join('');
+ grid();
+ $('#stat').textContent=LIST.length===ITEMS.length?f0(ITEMS.length)+' items':f0(LIST.length)+' of '+f0(ITEMS.length)+' items';
+ $('#clr').style.display=Q?'block':'none'}
+function badges(it){const b=[];if(it.isNew)b.push('<span class="tg new">New</span>');if(it.old)b.push('<span class="tg old">Old</span>');if(it.storeOnly)b.push('<span class="tg st">Store only</span>');if(it.known)b.push(it.bal>0?'<span class="tg ok">In stock</span>':'<span class="tg no">Sold out</span>');return b.join('')}
+function card(it,i,sc){const u=img(it.imgs[0],400);
+ return `<button class="pc" data-i="${i}"><div class="im">${u?`<img loading="lazy" src="${esc(u)}" alt="">`:'👗'}<div class="bd">${badges(it)}</div>${sc!=null?`<span class="sc">${Math.round(sc*100)}%</span>`:''}</div><div class="in"><b>${esc(it.title)}</b><span class="pr">${it.price?'Rs '+f0(it.price):'—'}${it.sale?`<s>Rs ${f0(it.sale)}</s>`:''}</span><span class="mt">${it.lines.length} size${it.lines.length===1?'':'s'}${it.des.length?' · '+esc(it.des[0]):''}</span></div></button>`}
+function grid(){const g=$('#grid');if(!LIST.length){g.innerHTML='<div class="empty">'+(ITEMS.length?'No items match. Try fewer words, or search by barcode.':'The catalog is empty. The manager needs to publish the website catalog and the barcode list.')+'</div>';$('#more').style.display='none';return}
+ g.innerHTML=LIST.slice(0,SHOW).map((it,i)=>card(it,i)).join('');$('#more').style.display=LIST.length>SHOW?'block':'none'}
+
+/* ---------------- detail ---------------- */
+function open(title,html){$('#mt').textContent=title;$('#mb').onclick=null;$('#mb').innerHTML=html;$('#mod').classList.add('on');$('.sheet').scrollTop=0;document.body.style.overflow='hidden'}
+function close(){$('#mod').classList.remove('on');document.body.style.overflow='';stopCam()}
+function stk(l){if(l.bal==null)return '<span class="pill n">—</span>';return `<span class="pill ${l.bal>=3?'g':l.bal>0?'a':'r'}">${f0(l.bal)}</span>`+(l.hold?` <span class="note">hold ${f0(l.hold)}</span>`:'')}
+function detail(it){
+ const multi=it.cols.length>1,store=STK&&STK._store?STK._store:'store';
+ const rowsH=it.lines.map(l=>`<tr class="${FOCUS&&l.k===FOCUS?'hl':''}"><td><b>${esc(l.sz||'—')}</b>${multi&&l.col?`<div class="note">${esc(l.col)}</div>`:''}</td><td>${l.bc?`<span class="bc" data-bc="${esc(l.bc)}">${esc(l.bc)}</span>`:'<span class="note">no barcode yet</span>'}</td><td class="num">${stk(l)}</td><td>${l.on==null?'<span class="note">—</span>':`<span class="pill ${l.on?'g':'r'}">${l.on?'Available':'Sold out'}</span>`}</td></tr>`).join('');
+ const th=it.imgs.slice(0,6).map((u,i)=>`<img src="${esc(img(u,120))}" data-big="${esc(img(u,900))}" class="${i?'':'on'}" alt="">`).join('');
+ open(it.title,`<div class="hero"><div><div class="im" id="big">${it.imgs[0]?`<img src="${esc(img(it.imgs[0],900))}" alt="">`:'👗'}</div>${it.imgs.length>1?`<div class="thumbs">${th}</div>`:''}</div><div><div class="bd" style="position:static;margin-bottom:6px">${badges(it)}</div><div class="pr" style="font-size:19px;margin:0 0 6px">${it.price?'Rs '+f0(it.price):'Price not listed'}${it.sale?`<s>Rs ${f0(it.sale)}</s>`:''}</div>${it.des.length?`<div class="kv">Design no: <b>${esc(it.des.join(', '))}</b></div>`:''}${it.cat?`<div class="kv">Category: <b>${esc(it.cat)}</b></div>`:''}${it.cols.length?`<div class="kv">Colour: <b>${esc(it.cols.join(', '))}</b></div>`:''}<div class="kv">${it.web?(it.old?'Not on the website any more':'On the website'+(it.webAvail===false?' (sold out online)':'')):'Not on the website'}</div>${it.bal!=null?`<div class="kv">In ${esc(store)}: <b>${f0(it.bal)}</b> in stock</div>`:''}<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${it.handle?`<a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://sowears.net/products/${encodeURIComponent(it.handle)}">Open website page</a>`:''}${it.E.length?'<button class="btn ghost" id="sim">Find similar</button>':''}</div></div></div>
+ <div class="card"><h3>All sizes and barcodes</h3><div class="wrap"><table><tr><th>Size</th><th>Barcode</th><th class="num">In ${esc(store)}</th><th>Online</th></tr>${rowsH||'<tr><td colspan="4" class="note">No sizes known for this item yet.</td></tr>'}</table></div><p class="note" style="margin:8px 0 0">Tap a barcode to copy it. Sold-out sizes are listed too.</p></div>`);
+ $('#mb').onclick=e=>{const b=e.target.closest('[data-bc]');if(b){copy(b.dataset.bc);return}const t=e.target.closest('.thumbs img');if(t){$('#big').innerHTML=`<img src="${t.dataset.big}" alt="">`;[...t.parentNode.children].forEach(x=>x.classList.toggle('on',x===t));return}if(e.target.id==='sim'){similar(it)}}}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied '+t),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied '+t)}catch(e){toast(t)}a.remove()})}
+
+/* ---------------- photo search ---------------- */
+let MODEL=null,CS=null;
+const hasIdx=()=>ITEMS.some(it=>it.E.length);
+async function getModel(setS){
+ if(MODEL)return MODEL;
+ if(window.__SW_EMBED){MODEL={stub:true};return MODEL}
+ setS('Loading the recognition model. The first time takes a minute and about 30 MB of data…');
+ const T=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+ T.env.allowLocalModels=false;
+ const proc=await T.AutoProcessor.from_pretrained('Xenova/clip-vit-base-patch32'),model=await T.CLIPVisionModelWithProjection.from_pretrained('Xenova/clip-vit-base-patch32');
+ MODEL={T,proc,model};return MODEL}
+async function shrink(blob,max){const bmp=await createImageBitmap(blob);const s=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);if(bmp.close)bmp.close();return new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
+async function embed(blob,setS){
+ const m=await getModel(setS);const small=await shrink(blob,640);
+ let v;
+ if(m.stub)v=Float32Array.from(await window.__SW_EMBED(small));
+ else{const url=URL.createObjectURL(small);try{const im=await m.T.RawImage.fromURL(url),inp=await m.proc(im),out=await m.model(inp);v=Float32Array.from(out.image_embeds.data)}finally{URL.revokeObjectURL(url)}}
+ let n=0;for(let i=0;i<v.length;i++)n+=v[i]*v[i];n=Math.sqrt(n)||1;for(let i=0;i<v.length;i++)v[i]/=n;return v}
+function rank(q,skipIt){const out=[];for(const it of ITEMS){if(it===skipIt||!it.E.length)continue;let best=-1;for(const e of it.E){if(e.length!==q.length)continue;let d=0;for(let i=0;i<q.length;i++)d+=q[i]*e[i];d/=127;if(d>best)best=d}if(best>-1)out.push([it,best])}out.sort((a,b)=>b[1]-a[1]);return out}
+function resultsHtml(res,note){
+ RES=res.slice(0,12).map(x=>x[0]);
+ return `<p class="note">${note}</p><div class="rg">${res.slice(0,12).map((x,i)=>card(x[0],i,x[1])).join('')}</div>`}
+function photoUI(){
+ open('Find a product by photo',`<p class="note" style="margin-top:0">Take a photo of the garment, or choose one from your gallery. It is compared with the pictures of every item in the catalog, whether in stock or not.</p>
+ <div class="row1" style="gap:8px;flex-wrap:wrap;justify-content:flex-start"><label class="btn" style="display:inline-block">📷 Take photo<input type="file" accept="image/*" capture="environment" id="pf1" style="display:none"></label><label class="btn ghost" style="display:inline-block">🖼 Choose photo<input type="file" accept="image/*" id="pf2" style="display:none"></label><button class="btn ghost" id="lv">🎥 Live camera</button></div>
+ <video id="vid" playsinline muted></video><div id="lvb" style="display:none;margin-top:8px"><button class="btn" id="snap">Capture and search</button></div><div id="pvw"></div><div id="pres"></div>`);
+ $('#pf1').onchange=$('#pf2').onchange=e=>{const f=e.target.files[0];if(f)runPhoto(f);e.target.value=''};
+ $('#lv').onclick=liveCam;$('#snap').onclick=snap}
+async function runPhoto(blob){
+ const pv=$('#pvw'),res=$('#pres');stopCam();pv.innerHTML=`<img class="pv" src="${URL.createObjectURL(blob)}" alt="">`;
+ if(!hasIdx()){res.innerHTML='<p class="msg bad">The photo index is not ready yet. It is built automatically on GitHub after the first website sync. Try again in a few minutes.</p>';return}
+ const setS=t=>res.innerHTML=`<p class="msg"><span class="spin"></span>${esc(t)}</p>`;setS('Looking at the photo…');
+ try{const q=await embed(blob,setS);const r=rank(q);
+  if(!r.length){res.innerHTML='<p class="msg bad">No pictures in the catalog to compare with.</p>';return}
+  const top=r[0][1];const note=top>=.88?'Best matches first. The top result looks like a very close match.':top>=.8?'Best matches first. Check the top few against the garment.':'No close match found. These are the nearest looking items; the item may not be in the catalog.';
+  res.innerHTML=resultsHtml(r,note);res.onclick=e=>{const c=e.target.closest('.pc');if(c){const it=RES[+c.dataset.i];FOCUS='';detail(it)}}}
+ catch(e){res.innerHTML='<p class="msg bad">Photo search could not run: '+esc(e&&e.message||e)+'. It needs internet the first time, to download the recognition model.</p>'}}
+async function liveCam(){const v=$('#vid');try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser does not allow the live camera here. Use Take photo instead.');CS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=CS;await v.play();v.classList.add('on');$('#lvb').style.display='block'}catch(e){stopCam();$('#pres').innerHTML='<p class="msg bad">Live camera could not start: '+esc(e&&e.message||e)+'. Use Take photo instead.</p>'}}
+function stopCam(){try{CS&&CS.getTracks().forEach(t=>t.stop())}catch(e){}CS=null;const v=$('#vid');if(v){v.classList.remove('on');try{v.srcObject=null}catch(e){}}const b=$('#lvb');if(b)b.style.display='none'}
+function snap(){const v=$('#vid');if(!v||!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>b&&runPhoto(b),'image/jpeg',.92)}
+function similar(it){const r=rank(it.E[0]?Float32Array.from(it.E[0],x=>x/127):null,it);if(!r.length)return;RES=r.slice(0,12).map(x=>x[0]);
+ open('Similar to '+it.title,`<div class="rg">${r.slice(0,12).map((x,i)=>card(x[0],i,x[1])).join('')}</div>`);
+ $('#mb').onclick=e=>{const c=e.target.closest('.pc');if(c){FOCUS='';detail(RES[+c.dataset.i])}}}
+
+/* ---------------- manager tools ---------------- */
+const ghCfg=()=>{try{return JSON.parse(localStorage.getItem(GHK)||'null')}catch(e){return null}};
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'store';
+async function ghApi(cfg,path,opt){return fetch('https://api.github.com/repos/'+cfg.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+(opt&&opt.q||''),opt&&opt.init||{})}
+async function ghGetRaw(cfg,path){const r=await ghApi(cfg,path,{q:'?ref='+encodeURIComponent(cfg.branch||'main'),init:{headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github.raw+json'},cache:'no-store'}});if(r.status===404)return null;if(!r.ok)throw new Error('GitHub answered '+r.status+' reading '+path);return r.text()}
+async function ghPut(cfg,path,obj,msg){const H={Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'},content=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+ for(let a=0;a<3;a++){let sha;const g=await ghApi(cfg,path,{q:'?ref='+encodeURIComponent(cfg.branch||'main'),init:{headers:H,cache:'no-store'}});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub answered '+g.status+' checking '+path);
+  const r=await ghApi(cfg,path,{init:{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:msg,content,branch:cfg.branch||'main',sha})}});
+  if(r.ok)return true;if(r.status===409||r.status===422)continue;
+  if(r.status===401||r.status===403)throw new Error('GitHub refused the token (check it has Contents: Read and write for this repository)');
+  throw new Error('GitHub answered '+r.status+' saving '+path)}
+ throw new Error('Could not save '+path+' (conflict). Try again.')}
+/* file reading (CSV / Excel) */
+const nkey=x=>String(x==null?'':x).toLowerCase().replace(/[^a-z0-9]/g,''),num=v=>{const x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(x)?0:x};
+const ALI={bc:['barcode','barcodeno','barcodenumber','barcodes','itemcode','ean','sku','upc','code','productcode','bcode'],des:['designno','design','designcode','stylecode','style','designnumber'],nm:['itemname','designdesc','item','description','name','productname','articlename','article'],col:['colorname','color','colour'],sz:['sizes','size','sizename'],cat:['category','categoryname','subcategory'],dep:['department','departmentname','dept'],bal:['balancestock','balance','closingstock','closing','onhand','currentstock','stock','balqty','balanceqty','closingqty','qty','quantity'],hold:['hold','holdqty'],pr:['retailprice','price','mrp','rate','sellingprice','saleprice']};
+const FZ={bc:/barcode|itemcode|ean|sku|upc/,bal:/balance|closing|onhand|stock|qty|quantity/,pr:/price|mrp|rate/,nm:/itemname|description|designdesc|productname|name/};
+function guess(H){const C={};for(const k in ALI){let i=-1;for(const a of ALI[k]){i=H.indexOf(a);if(i>=0)break}if(i<0&&FZ[k])i=H.findIndex(h=>h&&FZ[k].test(h));C[k]=i}if(C.bal>=0&&C.bal===C.bc)C.bal=-1;return C}
+function findHdr(a,needBal){const lim=Math.min(a.length,80);for(let i=0;i<lim;i++){if(a[i].filter(c=>String(c).trim()!=='').length<3)continue;const C=guess(a[i].map(nkey));if(C.bc>=0&&(!needBal||C.bal>=0))return{hi:i,C,ok:true}}
+ let hi=0,mx=0;for(let i=0;i<lim;i++){const n=a[i].filter(c=>String(c).trim()!=='').length;if(n>mx){mx=n;hi=i}}return{hi,C:guess((a[hi]||[]).map(nkey)),ok:false}}
+function csvRows(tx,d){tx=tx.replace(/^\ufeff/,'');const out=[];let row=[],c='',q=false;for(let i=0;i<tx.length;i++){const ch=tx[i];if(q){if(ch==='"'){if(tx[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===d){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&tx[i+1]==='\n')i++;row.push(c);out.push(row);row=[];c=''}else c+=ch}if(c!==''||row.length){row.push(c);out.push(row)}return out}
+function loadXL(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=res;e.onerror=()=>rej(new Error('The Excel reader needs internet once. Connect and try again, or save the file as CSV.'));document.head.appendChild(e)})}
+const cell=v=>v instanceof Date?v.toISOString().slice(0,10):v==null?'':String(v);
+async function readSheets(f){const buf=await f.arrayBuffer(),u=new Uint8Array(buf.slice(0,8)),zip=u[0]===0x50&&u[1]===0x4B,ole=u[0]===0xD0&&u[1]===0xCF&&u[2]===0x11,u16=(u[0]===0xFF&&u[1]===0xFE)||(u[0]===0xFE&&u[1]===0xFF);
+ const t0=u16?'':new TextDecoder('utf-8').decode(new Uint8Array(buf.slice(0,300))).trimStart().toLowerCase();
+ if(zip||ole||/\.(xlsx|xlsm|xlsb|xls)$/i.test(f.name||'')||t0.startsWith('<')){await loadXL();const wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});return wb.SheetNames.map(n=>({n,a:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:'',blankrows:true}).map(r=>r.map(cell))}))}
+ const tx=u16?new TextDecoder(u[0]===0xFF?'utf-16le':'utf-16be').decode(buf):new TextDecoder('utf-8').decode(buf),ls=tx.split(/\r?\n/).filter(l=>l.trim()).slice(0,8),cnt=d=>ls.reduce((s,l)=>s+l.split(d).length-1,0);let d=',';[';','\t','|'].forEach(x=>{if(cnt(x)>cnt(d))d=x});return[{n:'',a:csvRows(tx,d)}]}
+function buildRows(a,hi,C,needBal){const g=(r,k)=>C[k]<0?'':(r[C[k]]==null?'':r[C[k]]),seen=new Set(),m=new Map();
+ for(const r of a.slice(hi+1)){if(!r.some(c=>String(c).trim()!==''))continue;const bc=String(g(r,'bc')).trim().replace(/\.0+$/,'');if(!bc||/total/i.test(r.slice(0,4).join(' ')))continue;const id=JSON.stringify(r.map(x=>String(x).trim()));if(seen.has(id))continue;seen.add(id);
+  const o=[bc,String(g(r,'des')||'').trim(),String(g(r,'nm')||'').trim(),String(g(r,'col')).trim(),String(g(r,'sz')).trim(),String(g(r,'cat')).trim(),String(g(r,'dep')).trim(),needBal?num(g(r,'bal')):num(g(r,'pr')),needBal?num(g(r,'hold')):0,num(g(r,'pr'))],k=lkn(bc);
+  if(!m.has(k))m.set(k,o);else if(needBal){const p=m.get(k);p[7]+=o[7];p[8]+=o[8]}}
+ return[...m.values()]}
+async function parseFiles(files,needBal){const all=new Map();let names=[];
+ for(const f of files){const sh=(await readSheets(f)).filter(s=>s.a.some(r=>r.some(c=>String(c).trim()!=='')));if(!sh.length)throw new Error(f.name+' is empty');
+  let pick=null;for(const s of sh){const h=findHdr(s.a,needBal);if(h.ok){pick={s,h};break}}
+  if(!pick){const s=sh.slice().sort((x,y)=>y.a.length-x.a.length)[0],h=findHdr(s.a,needBal);throw new Error('Could not find the '+(needBal?'Barcode and Balance':'Barcode')+' columns in '+f.name+'. First row found: '+(s.a[h.hi]||[]).filter(Boolean).slice(0,8).join(', '))}
+  buildRows(pick.s.a,pick.h.hi,pick.h.C,needBal).forEach(r=>all.set(lkn(r[0]),r));names.push(f.name)}
+ return{rows:[...all.values()],names}}
+function mgrUI(){
+ const c=ghCfg()||{},ok=c.token&&c.repo,box=$('#mgr');
+ if(!ok){box.innerHTML=`<div class="card"><h3>Manager tools</h3><p class="note" style="margin-top:0">Staff do not need this. Managers connect once with the GitHub token (same one used in the Control Room), then they can publish the barcode list and stock files and refresh the website catalog.</p><div class="g2"><div><label class="fld">Repository</label><input class="inp" id="mr" value="${esc(c.repo||'noraizkhan3390-byte/sowears-f10')}"></div><div><label class="fld">Branch</label><input class="inp" id="mb2" value="${esc(c.branch||'main')}"></div></div><label class="fld">Access token</label><input class="inp" id="mtk" type="password" placeholder="github_pat_..." autocomplete="off"><div style="margin-top:10px"><button class="btn" id="msave">Connect</button></div><p class="msg" id="mm"></p></div>`;
+  $('#msave').onclick=()=>{const repo=$('#mr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/^\/+|\/+$/g,''),tk=$('#mtk').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!tk){$('#mm').className='msg bad';$('#mm').textContent='Type the repository like your-name/your-repo and paste the token.';return}localStorage.setItem(GHK,JSON.stringify({repo,branch:$('#mb2').value.trim()||'main',path:'stock.json',token:tk}));mgrUI()};return}
+ const sto=STORES.map(s=>`<option>${esc(s.name)}</option>`).join('');
+ box.innerHTML=`<div class="card"><h3>Manager tools <span class="note">(connected to ${esc(c.repo)})</span></h3>
+ <p class="note" style="margin-top:0">Everything published here updates the catalog for every store within a few minutes.</p>
+ <label class="fld"><b>1. All barcodes file</b> (every item and size, including sold out). One or more CSV or Excel files.</label><input type="file" id="mf1" multiple class="inp" style="padding:7px"><div style="margin-top:8px"><button class="btn" id="mp1" disabled>Publish barcode list</button></div><p class="msg" id="m1"></p>
+ <label class="fld"><b>2. On-hand stock file</b> for a store</label><div class="g2"><div><input class="inp" id="msn" list="msl" placeholder="Store name, for example F-10" value="${esc(STORES[0]&&STORES[0].name||'')}"><datalist id="msl">${sto}</datalist></div><div><input type="file" id="mf2" class="inp" style="padding:7px"></div></div><div style="margin-top:8px"><button class="btn" id="mp2" disabled>Publish stock</button></div><p class="msg" id="m2"></p>
+ <label class="fld"><b>3. Website</b> is read automatically every hour. To refresh it right now:</label><button class="btn ghost" id="mp3">Refresh website now</button><p class="msg" id="m3"></p>
+ <p style="margin:12px 0 0"><span class="lnk" id="mout">Disconnect this device</span></p></div>`;
+ const say=(id,t,k)=>{const e=$('#'+id);e.className='msg '+(k||'');e.innerHTML=t};
+ let P1=null,P2=null;
+ $('#mf1').onchange=async e=>{P1=null;$('#mp1').disabled=true;const fs=[...e.target.files];if(!fs.length)return;say('m1','<span class="spin"></span>Reading…');try{P1=await parseFiles(fs,false);say('m1',f0(P1.rows.length)+' barcodes found in '+P1.names.length+' file'+(P1.names.length>1?'s':'')+'. Press Publish.','good');$('#mp1').disabled=false}catch(er){say('m1',esc(er.message),'bad')}};
+ $('#mf2').onchange=async e=>{P2=null;$('#mp2').disabled=true;const fs=[...e.target.files];if(!fs.length)return;say('m2','<span class="spin"></span>Reading…');try{P2=await parseFiles(fs,true);say('m2',f0(P2.rows.length)+' stock rows found. Press Publish.','good');$('#mp2').disabled=false}catch(er){say('m2',esc(er.message),'bad')}};
+ $('#mp1').onclick=async()=>{if(!P1)return;$('#mp1').disabled=true;say('m1','<span class="spin"></span>Publishing…');try{await ghPut(c,'barcodes.json',{ts:Date.now(),asof:new Date().toISOString().slice(0,10),rows:P1.rows},'Update barcode list');say('m1','Published '+f0(P1.rows.length)+' barcodes. Stores see it within a few minutes.','good');BCM={rows:P1.rows,asof:new Date().toISOString().slice(0,10)};merge();paint();foot()}catch(er){say('m1',esc(er.message),'bad');$('#mp1').disabled=false}};
+ $('#mp2').onclick=async()=>{if(!P2)return;const name=($('#msn').value||'').trim().replace(/[^A-Za-z0-9 .\-]/g,'').replace(/\s+/g,' ');if(!name){say('m2','Type the store name first.','bad');return}$('#mp2').disabled=true;say('m2','<span class="spin"></span>Publishing…');
+  try{let list=STORES.slice();try{const raw=await ghGetRaw(c,'stores.json');if(raw){const j=JSON.parse(raw);if(j&&Array.isArray(j.stores)&&j.stores.length)list=j.stores}}catch(e){}
+   let st=list.find(x=>x.name.toLowerCase()===name.toLowerCase());const isNew=!st;if(!st){st={name,file:'stock-'+slug(name)+'.json'};list.push(st)}
+   const asof=new Date().toISOString().slice(0,10);await ghPut(c,st.file,{asof,gen:new Date().toLocaleString(),ts:Date.now(),store:st.name,rows:P2.rows},'Update stock for '+st.name);
+   if(isNew)await ghPut(c,'stores.json',{stores:list},'Add store '+st.name);
+   say('m2','Published stock for '+esc(st.name)+' ('+f0(P2.rows.length)+' rows).','good');STORES=list;localStorage.setItem(LSTORE,st.name);STK={asof,store:st.name,rows:P2.rows,_store:st.name};merge();paint();foot();stores()}catch(er){say('m2',esc(er.message),'bad');$('#mp2').disabled=false}};
+ $('#mp3').onclick=async()=>{say('m3','<span class="spin"></span>Starting…');try{const r=await fetch('https://api.github.com/repos/'+c.repo+'/actions/workflows/build-catalog.yml/dispatches',{method:'POST',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({ref:c.branch||'main'})});
+   if(r.status===204)say('m3','Started. The catalog updates in about 2 minutes (longer when many new pictures are added).','good');else say('m3','The token cannot start it from here ('+r.status+'). Open <a class="lnk" target="_blank" rel="noopener" href="https://github.com/'+esc(c.repo)+'/actions/workflows/build-catalog.yml">GitHub Actions</a> and press Run workflow, or give the token the permission Actions: Read and write.','bad')}catch(er){say('m3',esc(er.message),'bad')}};
+ $('#mout').onclick=()=>{const x=ghCfg();if(x){x.token='';localStorage.setItem(GHK,JSON.stringify(x))}mgrUI()}}
+
+/* ---------------- shell ---------------- */
+function foot(){
+ const parts=[];if(CAT&&CAT.asof)parts.push('Website read '+esc(CAT.asof)+' ('+f0(META.web)+' products)');else parts.push('Website catalog not built yet');
+ parts.push(BCM&&BCM.rows?'Barcode list: '+f0(BCM.rows.length)+' barcodes':'No barcode list published yet');
+ parts.push(STK&&STK.rows?'Stock '+esc(STK._store||'')+' as of '+esc(STK.asof||'?'):'No stock file for this store');
+ $('#foot').innerHTML=parts.join(' · ');$('#asof').innerHTML=(CAT&&CAT.asof?'Website<br><b>'+esc(CAT.asof)+'</b>':'')}
+function stores(){const s=$('#fstore'),cur=localStorage.getItem(LSTORE);s.innerHTML=STORES.map(x=>`<option ${x.name===cur?'selected':''}>${esc(x.name)}</option>`).join('');s.style.display=STORES.length>1?'':'none'}
+function cats(){const set=[...new Set(ITEMS.map(i=>i.cat).filter(Boolean))].sort(),s=$('#fcat');s.innerHTML='<option value="">All categories</option>'+set.map(c=>`<option ${c===FCAT?'selected':''}>${esc(c)}</option>`).join('')}
+async function init(){
+ stores();
+ $('#grid').innerHTML='<div class="empty"><span class="spin"></span>Loading the catalog…</div>';
+ await loadAll();stores();merge();cats();foot();paint();
+ const last=ITEMS.length;
+ setInterval(async()=>{if(document.hidden)return;try{await loadAll();merge();cats();foot();paint()}catch(e){}},10*60*1000)}
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{Q=e.target.value;SHOW=48;paint()},150)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){Q=e.target.value;SHOW=48;paint();e.target.blur();if(LIST.length===1&&FOCUS){detail(LIST[0])}}});
+$('#clr').onclick=()=>{$('#q').value='';Q='';SHOW=48;paint();$('#q').focus()};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){FILT=b.dataset.f;SHOW=48;paint()}});
+$('#fcat').onchange=e=>{FCAT=e.target.value;SHOW=48;paint()};$('#fsort').onchange=e=>{FSORT=e.target.value;paint()};
+$('#fstore').onchange=async e=>{localStorage.setItem(LSTORE,e.target.value);await loadStock();merge();foot();paint()};
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.pc');if(c){detail(LIST[+c.dataset.i])}});
+$('#more').onclick=()=>{SHOW+=48;grid()};
+$('#cam').onclick=photoUI;$('#mx').onclick=close;$('#mod').addEventListener('click',e=>{if(e.target.id==='mod')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#mgrlink').onclick=()=>{const m=$('#mgr');if(m.innerHTML){m.innerHTML='';return}mgrUI();m.scrollIntoView({behavior:'smooth'})};
+window.__SWCAT={get items(){return ITEMS},rank,embed,detail};
+init();
+})();
+</script></body></html>
